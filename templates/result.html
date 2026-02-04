@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Analysis Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-10">
+    <h1 class="text-3xl font-bold text-center mb-10">Segmentation Insights</h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white p-4 shadow rounded"><h3 class="font-bold text-center">Elbow Method</h3><img src="{{ elbow_img }}" class="mx-auto"></div>
+        <div class="bg-white p-4 shadow rounded"><h3 class="font-bold text-center">PCA 2D Cluster View</h3><img src="{{ pca_2d_img }}" class="mx-auto"></div>
+        <div class="bg-white p-4 shadow rounded"><h3 class="font-bold text-center">Distribution (Pie)</h3><img src="{{ pie_chart_img }}" class="mx-auto"></div>
+        <div class="bg-white p-4 shadow rounded"><h3 class="font-bold text-center">Cluster Counts</h3><img src="{{ bar_chart_img }}" class="mx-auto"></div>
+    </div>
+
+    <div class="mt-10 bg-white p-6 shadow rounded">
+        <h2 class="text-xl font-semibold mb-4 text-center">Quality Score (Silhouette): {{ silhouette_score }}</h2>
+        <div class="overflow-x-auto">
+            {{ tables[0]|safe }}
+        </div>
+    </div>
+    
+    <div class="text-center mt-8">
+        <a href="/" class="text-blue-500 underline">← Upload another file</a>
+    </div>
+</body>
+</html>
